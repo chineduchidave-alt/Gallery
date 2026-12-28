@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+   .container{
+    width: 150px;
+    height: 250px;
+    perspective: 600px;
+    border: 2px solid lightgrey;
+   }
+   .card{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    backface-visibility: hidden;
+   }
+   .face{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    text-align: center;
+   }
+   .front{
+    background: radial-gradient(crimson, aqua , aquamarine);
+    transform: rotateY(180deg);
+   }
+   .back{
+    background: linear-gradient(crimson ,aqua ,aquamarine);
+    
+   }
+   .container:hover .card{
+    transform: rotateY(180deg);
+   }
+</style>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="face front">back</div>
+            <div class="face back">front</div>
+        </div>
+    </div>
+</body>
+</html>
